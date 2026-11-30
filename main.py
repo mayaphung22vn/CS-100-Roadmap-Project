@@ -13,30 +13,33 @@ def getUserInput():
 
     userInfo["GPA"] = userGPA #store in dictionary
 
-    scorePref = input("Would you like to enter your SAT score, ACT score, or both?: ") # Input SAT/ACT or both
-
-    if scorePref.upper() == "ACT":
+    scorePref = input("Would you like to enter your SAT score, ACT score, or both?: ").strip().upper() # Input SAT/ACT or both
+    
+    while scorePref not in ["SAT","ACT","BOTH"]:
+        scorePref = input("Invalid choice. Please enter SAT, ACT, or both: ").strip().upper()
+    
+    if scorePref == "ACT":
         userInfo["SAT"] = "None"
         userACT = int(input("Please enter your highest ACT score: ")) # Get user's ACT
         while userACT < 1 or userACT > 36:
             userACT = int(input("Invalid score. Please enter a valid ACT score (1-36): "))
         userInfo["ACT"] = userACT
 
-    elif scorePref.upper() == "SAT":
+    elif scorePref == "SAT":
         userInfo["ACT"] = "None"
         userSAT = int(input("Please enter your highest SAT score: ")) # Get user's SAT
-        while userSAT > 1600 or userSAT < 0:
-            userSAT = int(input("Invalid score. Please enter a valid SAT score (0-1600): "))
+        while userSAT > 1600 or userSAT < 400:
+            userSAT = int(input("Invalid score. Please enter a valid SAT score (400-1600): "))
         userInfo["SAT"] = userSAT
 
-    elif scorePref.lower() == "both":
+    elif scorePref == "BOTH":
         userACT = int(input("Please enter your highest ACT score: "))
         while userACT < 1 or userACT > 36:
             userACT = int(input("Invalid score. Please enter a valid ACT score (1-36): "))
         userInfo["ACT"] = userACT 
         userSAT = int(input("Please enter your highest SAT score: "))
-        while userSAT > 1600 or userSAT < 0:
-            userSAT = int(input("Invalid score. Please enter a valid SAT score (0-1600): "))
+        while userSAT > 1600 or userSAT < 400:
+            userSAT = int(input("Invalid score. Please enter a valid SAT score (400-1600): "))
         userInfo["SAT"] = userSAT
     return userInfo
 
@@ -95,17 +98,16 @@ def locationSorter(data):
 def calculation(userInfo,data,collegeLst):
     '''Calculate the chance of getting in'''
 
-    SAT_score = 0 #Initialize the SAT, ACT score as 0
-    ACT_score = 0
     userSAT = userInfo["SAT"]
     userACT = userInfo["ACT"]
     userGPA = userInfo["GPA"]
     result = []
-    testScore = 0
-
 
     for row in data[1:]:
-        
+        SAT_score = 0
+        ACT_score = 0
+        testScore = 0
+
         elements = row.strip().split(",") #Separate the data in the csv file
 
         name = elements[0]
@@ -124,7 +126,7 @@ def calculation(userInfo,data,collegeLst):
         act_average = int(elements[7])
         sat_average = int(elements[8])
 
-        if userSAT != "None":
+        if userSAT != "None": #Check if the user enters SAT score
             if userSAT >= sat_75:
                 SAT_score = 100
             elif userSAT >= sat_average:
@@ -134,7 +136,7 @@ def calculation(userInfo,data,collegeLst):
             else:
                 SAT_score = 25
 
-        if userACT != "None":
+        if userACT != "None": #Check if the user enters ACT score
                     if userACT >= act_75:
                         ACT_score = 100
                     elif userACT >= act_average:
@@ -144,13 +146,13 @@ def calculation(userInfo,data,collegeLst):
                     else:
                         ACT_score = 25
 
-        if SAT_score != 0 and ACT_score != 0:
-            testScore = (SAT_score+ACT_score)/2
-        elif SAT_score != 0:
+        if SAT_score != 0 and ACT_score !=0:
+            testScore = max(SAT_score,ACT_score)
+        elif ACT_score == 0:
             testScore = SAT_score
-        else: 
+        elif SAT_score == 0:
             testScore = ACT_score
-
+            
         GPAScore = ((userGPA / 4.0) ** (2 - selectivity/100)) * 100 # Model to calculate the relative GPAscore based on student score and school's selectivity
 
         recommendation_score = round(testScore*0.4 + GPAScore*0.4 + selectivity*0.2,2) #Final percentage
@@ -185,7 +187,14 @@ def rank(result):
             school.append(status)
             target.append(school)
 
-    finalResult = reach[:2] + safety[:4] + target[:4] # 2 reach, 4 safety and 4 target
+    finalResult = safety[:4] + target[:4] + reach[:2] # 4 safety, 4 target, and 2 reach schools
+
+    if len(finalResult) < 10: #If it doesnt output 10 schools, add more school
+        for school in result:
+            if school not in finalResult:
+                finalResult.append(school)
+            if len(finalResult) == 10:
+                break
     return finalResult
 
 file_name = "data.txt"
@@ -197,7 +206,7 @@ collegeLst = locationSorter(data)
 result = calculation(userInfo, data, collegeLst)
 topColleges = rank(result)
 
-print("----- Your top 10 recommend colleges -----")
+print("----- Your top 10 recommended colleges -----")
 for i in range(len(topColleges)):
     school = topColleges[i]
     print(f"{i+1}. {school[0]}")
