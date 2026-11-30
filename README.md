@@ -18,6 +18,6 @@ The main features of this program are calculating the user’s percentile based 
 		
 We tested this program ourselves by running our code in python, then entering different inputs and running the program to see what results we would get to make sure there were no problems running the code.
   
-We divided up the work evenly amongst the group. Wren did the code for collecting the user inputs for name, user GPA, user SAT and/or ACT scores. Evelyn did the code for our stretch goal, taking the user’s region preference and adding valid colleges that match the preference to the new list. Ha did the code for calculating percentile, ranking the schools based on the user’s percentile, and then outputting the final list of recommended schools to apply to.
+We divided up the work evenly amongst the group. Wren did the code for collecting the user inputs for name, user GPA, user SAT and/or ACT scores, and debugged it/tested it. Evelyn did the code for our stretch goal, taking the user’s region preference and adding valid colleges that match the preference to the new list, and also assisted with the debugging process. Ha did the code for calculating percentile, ranking the schools based on the user’s percentile, and then outputting the final list of recommended schools to apply to.
   
 We used AI to help design a mathematical model (equation) to calculate relative GPA score from user inputted score and the selectivity of the school being evaluated. We did not use AI for any of the coding or other brainstorming, just the math equation.
