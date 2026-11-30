@@ -1,4 +1,4 @@
-import math
+import string #use string for .ascii_letters to verify that there are no letters in numerical inputs
 
 def getUserInput():
     '''
@@ -8,12 +8,12 @@ def getUserInput():
 
     userInfo["Name"] = input("Please enter your name: ") # Get user name
 
-    userGPA = input("Please enter your high school GPA (0-4): ")) # Get user's GPA
+    userGPA = input("Please enter your high school GPA (0-4): ") # Get user's GPA
 
-    while math.isnan(userGPA) == True or int(userGPA)>4 or int(userGPA)<0: # Check validity
+    while string.ascii_letters in userGPA or int(userGPA)>4 or int(userGPA)<0: # Check validity
         userGPA = input("Please enter a valid GPA (0-4): ")
 
-    userGPA = int(userGPA)
+    userGPA = float(userGPA)
 
     userInfo["GPA"] = userGPA #store in dictionary
 
@@ -24,27 +24,27 @@ def getUserInput():
     
     if scorePref == "ACT":
         userInfo["SAT"] = "None"
-        userACT = int(input("Please enter your highest ACT score: ")) # Get user's ACT
-        while userACT < 1 or userACT > 36:
-            userACT = int(input("Invalid score. Please enter a valid ACT score (1-36): "))
-        userInfo["ACT"] = userACT
+        userACT = input("Please enter your highest ACT score: ") # Get user's ACT
+        while string.ascii_letters in userACT or int(userACT) < 1 or int(userACT) > 36:
+            userACT = input("Invalid score. Please enter a valid ACT score (1-36): ")
+        userInfo["ACT"] = int(userACT)
 
     elif scorePref == "SAT":
         userInfo["ACT"] = "None"
-        userSAT = int(input("Please enter your highest SAT score: ")) # Get user's SAT
-        while userSAT > 1600 or userSAT < 400:
-            userSAT = int(input("Invalid score. Please enter a valid SAT score (400-1600): "))
-        userInfo["SAT"] = userSAT
+        userSAT = input("Please enter your highest SAT score: ") # Get user's SAT
+        while string.ascii_letters in userSAT or int(userSAT) > 1600 or int(userSAT) < 400:
+            userSAT = input("Invalid score. Please enter a valid SAT score (400-1600): ")
+        userInfo["SAT"] = int(userSAT)
 
     elif scorePref == "BOTH":
-        userACT = int(input("Please enter your highest ACT score: "))
-        while userACT < 1 or userACT > 36:
-            userACT = int(input("Invalid score. Please enter a valid ACT score (1-36): "))
-        userInfo["ACT"] = userACT 
-        userSAT = int(input("Please enter your highest SAT score: "))
-        while userSAT > 1600 or userSAT < 400:
-            userSAT = int(input("Invalid score. Please enter a valid SAT score (400-1600): "))
-        userInfo["SAT"] = userSAT
+        userACT = input("Please enter your highest ACT score: ")
+        while string.ascii_letters in userACT or int(userACT) < 1 or int(userACT) > 36:
+            userACT = input("Invalid score. Please enter a valid ACT score (1-36): ")
+        userInfo["ACT"] = int(userACT) 
+        userSAT = input("Please enter your highest SAT score: ")
+        while string.ascii_letters in userSAT or int(userSAT) > 1600 or int(userSAT) < 400:
+            userSAT = input("Invalid score. Please enter a valid SAT score (400-1600): ")
+        userInfo["SAT"] = int(userSAT)
     return userInfo
 
 def locationSorter(data):
