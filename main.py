@@ -8,7 +8,15 @@ def getUserInput():
 
     userGPA = input("Please enter your high school GPA (0-4): ") # Get user's GPA
 
-    while float(userGPA)>4 or float(userGPA)<0: # Check validity
+    while userGPA.isdecimal() == False or float(userGPA)>4.0 or float(userGPA)<0: # Check validity
+        if userGPA.isdecimal() == False:
+            if '.' in userGPA:
+                gpaFloat = userGPA.split('.')
+                if gpaFloat[0].isdecimal() == True and gpaFloat[1].isdecimal() == True:
+                    userGPA = str(gpaFloat[0]) + '.' + str(gpaFloat[1])
+                    userGPA = float(userGPA)
+                    if userGPA < 4.0 and userGPA > 0.0:
+                        break
         userGPA = input("Please enter a valid GPA (0-4): ")
 
     userGPA = float(userGPA)
