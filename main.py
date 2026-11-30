@@ -62,7 +62,7 @@ def locationSorter(data):
         if regionGet.lower() in validRegions:
             break
         else:
-            print('Please enter a valid region (West, Midwest, Northeast, South, or No preference:')
+            print('Please enter a valid region (West, Midwest, Northeast, South, or No preference: ')
 
     # Add colleges in the preferred region into a new list       
     if regionGet.lower() == 'west':
