@@ -1,3 +1,5 @@
+import math
+
 def getUserInput():
     '''
     Get user information (name, GPA, SAT/ACT, college location preference)
@@ -6,10 +8,12 @@ def getUserInput():
 
     userInfo["Name"] = input("Please enter your name: ") # Get user name
 
-    userGPA = float(input("Please enter your high school GPA (0-4): ")) # Get user's GPA
+    userGPA = input("Please enter your high school GPA (0-4): ")) # Get user's GPA
 
-    while userGPA < 0 or userGPA > 4:
-        userGPA = float(input("Invalid GPA. Please enter a value from 0 to 4: ")) # Check validity
+    while math.isnan(userGPA) == True or int(userGPA)>4 or int(userGPA)<0: # Check validity
+        userGPA = input("Please enter a valid GPA (0-4): ")
+
+    userGPA = int(userGPA)
 
     userInfo["GPA"] = userGPA #store in dictionary
 
