@@ -1,5 +1,3 @@
-import string #use string for .ascii_letters to verify that there are no letters in numerical inputs
-
 def getUserInput():
     '''
     Get user information (name, GPA, SAT/ACT, college location preference)
@@ -10,7 +8,7 @@ def getUserInput():
 
     userGPA = input("Please enter your high school GPA (0-4): ") # Get user's GPA
 
-    while int(userGPA)>4 or int(userGPA)<0: # Check validity
+    while float(userGPA)>4 or float(userGPA)<0: # Check validity
         userGPA = input("Please enter a valid GPA (0-4): ")
 
     userGPA = float(userGPA)
@@ -25,24 +23,24 @@ def getUserInput():
     if scorePref == "ACT":
         userInfo["SAT"] = "None"
         userACT = input("Please enter your highest ACT score: ") # Get user's ACT
-        while int(userACT) < 1 or int(userACT) > 36:
+        while userACT.isnumeric() == False or int(userACT) < 1 or int(userACT) > 36:
             userACT = input("Invalid score. Please enter a valid ACT score (1-36): ")
         userInfo["ACT"] = int(userACT)
 
     elif scorePref == "SAT":
         userInfo["ACT"] = "None"
         userSAT = input("Please enter your highest SAT score: ") # Get user's SAT
-        while int(userSAT) > 1600 or int(userSAT) < 400:
+        while userSAT.isnumeric() == False or int(userSAT) > 1600 or int(userSAT) < 400:
             userSAT = input("Invalid score. Please enter a valid SAT score (400-1600): ")
         userInfo["SAT"] = int(userSAT)
 
     elif scorePref == "BOTH":
         userACT = input("Please enter your highest ACT score: ")
-        while int(userACT) < 1 or int(userACT) > 36:
+        while userACT.isnumeric() == False or int(userACT) < 1 or int(userACT) > 36:
             userACT = input("Invalid score. Please enter a valid ACT score (1-36): ")
         userInfo["ACT"] = int(userACT) 
         userSAT = input("Please enter your highest SAT score: ")
-        while int(userSAT) > 1600 or int(userSAT) < 400:
+        while userSAT.isnumeric() == False or int(userSAT) > 1600 or int(userSAT) < 400:
             userSAT = input("Invalid score. Please enter a valid SAT score (400-1600): ")
         userInfo["SAT"] = int(userSAT)
     return userInfo
