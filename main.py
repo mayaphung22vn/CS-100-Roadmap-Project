@@ -217,7 +217,7 @@ def collegeFinder():
     collegeLst = locationSorter(data)
     result = calculation(userInfo, data, collegeLst)
     topColleges = rank(result)
-    print("----- Your top 10 recommended colleges -----")
+    print("----- Hi, " + userInfo["Name"] + "! Here are your top 10 recommended colleges: -----")
     for i in range(len(topColleges)):
         school = topColleges[i]
         print(f"{i+1}. {school[0]}")
