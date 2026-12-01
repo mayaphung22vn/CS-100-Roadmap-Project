@@ -207,22 +207,25 @@ def rank(result):
                 break
     return finalResult
 
-file_name = "data.txt"
-inF = open(file_name)
-data = inF.readlines()
-inF.close()
-userInfo = getUserInput()
-collegeLst = locationSorter(data)
-result = calculation(userInfo, data, collegeLst)
-topColleges = rank(result)
+def collegeFinder():
+    '''runs the full program using all of the previously established functions'''
+    file_name = "data.txt"
+    inF = open(file_name)
+    data = inF.readlines()
+    inF.close()
+    userInfo = getUserInput()
+    collegeLst = locationSorter(data)
+    result = calculation(userInfo, data, collegeLst)
+    topColleges = rank(result)
+    print("----- Your top 10 recommended colleges -----")
+    for i in range(len(topColleges)):
+        school = topColleges[i]
+        print(f"{i+1}. {school[0]}")
+        print(f"   Recommendation Score: {school[1]}")
+        print(f"   Selectivity: {school[2]}")
+        print(f"   Category: {school[3]}")
 
-print("----- Your top 10 recommended colleges -----")
-for i in range(len(topColleges)):
-    school = topColleges[i]
-    print(f"{i+1}. {school[0]}")
-    print(f"   Recommendation Score: {school[1]}")
-    print(f"   Selectivity: {school[2]}")
-    print(f"   Category: {school[3]}")
+collegeFinder()
     
         
     
